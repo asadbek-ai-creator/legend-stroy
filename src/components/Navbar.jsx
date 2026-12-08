@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react'
 
+// Абсолютные ссылки: работают и на главной, и на страницах категорий.
+const NAV_LINKS = [['/#catalog','Каталог'],['/stroymaterialy-nukus','Категории'],['/#about','О нас'],['/#partners','Партнёры'],['#contact','Контакты']]
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
@@ -26,12 +29,12 @@ export default function Navbar() {
           borderBottom: scrolled ? '1px solid #E5E2DC' : 'none',
         }}
       >
-        <a href="#" aria-label="Legend Stroy — на главную" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+        <a href="/" aria-label="Legend Stroy — на главную" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
           <img src="/logo.webp" alt="Legend Stroy — строительные материалы" width={163} height={42} style={{ height: 42, width: 'auto', display: 'block' }} />
         </a>
 
         <ul className="nav-links" style={{ display: 'flex', gap: 36, listStyle: 'none' }}>
-          {[['#catalog','Каталог'],['#about','О нас'],['#partners','Партнёры'],['#contact','Контакты']].map(([href, label]) => (
+          {NAV_LINKS.map(([href, label]) => (
             <li key={href}>
               <a href={href} style={{ textDecoration: 'none', color: '#3A3A3C', fontSize: 13, fontWeight: 500, letterSpacing: '0.3px', transition: 'color .2s' }}
                 onMouseEnter={e => e.target.style.color='#E8620A'}
@@ -63,7 +66,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
         <button className="mobile-menu-close" onClick={closeMenu} aria-label="Закрыть меню">✕</button>
-        {[['#catalog','Каталог'],['#about','О нас'],['#partners','Партнёры'],['#contact','Контакты']].map(([href, label]) => (
+        {NAV_LINKS.map(([href, label]) => (
           <a key={href} href={href} onClick={closeMenu}>{label}</a>
         ))}
         <a href="tel:+998913034777" style={{ fontSize: 16, fontFamily: 'Geologica', letterSpacing: 0, fontWeight: 600, color: '#E8620A' }}>

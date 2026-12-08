@@ -42,7 +42,7 @@ export default function ContactSection() {
             СВЯЖИТЕСЬ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>С НАМИ</em>
           </h2>
           <p style={{ fontSize: 15, color: '#8E8E93', lineHeight: 1.85, fontWeight: 300, marginBottom: 40 }}>
-            Наш менеджер ответит в течение часа и поможет подобрать нужные материалы по оптимальной цене. Доставляем стройматериалы по Нукусу и всему Каракалпакстану.
+            Наш менеджер ответит в течение часа и поможет подобрать нужные материалы по оптимальной цене. Доставляем стройматериалы по Нукусу в день заказа.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {[
