@@ -10,13 +10,17 @@ import Footer from './components/Footer'
 function App() {
   return (
     <>
-      <Navbar />
-      <Hero />
-      <FeaturesStrip />
-      <Catalog />
-      <About />
-      <Partners />
-      <ContactSection />
+      <header>
+        <Navbar />
+      </header>
+      <main>
+        <Hero />
+        <FeaturesStrip />
+        <Catalog />
+        <About />
+        <Partners />
+        <ContactSection />
+      </main>
       <Footer />
     </>
   )

@@ -31,18 +31,18 @@ export default function ContactSection() {
   const handleBlur = e => { e.target.style.borderColor = '#E5E2DC'; e.target.style.boxShadow = 'none' }
 
   return (
-    <section id="contact" className="section-padding" style={{ background: '#EDE8E0' }}>
+    <section id="contact" className="section-padding" aria-labelledby="contact-title" style={{ background: '#EDE8E0' }}>
       <div className="contact-grid">
         <RevealDiv>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
             Контакты
           </div>
-          <h2 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 'clamp(28px, 2.5vw, 42px)', fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.1, marginBottom: 18 }}>
+          <h2 id="contact-title" style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 'clamp(28px, 2.5vw, 42px)', fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.1, marginBottom: 18 }}>
             СВЯЖИТЕСЬ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>С НАМИ</em>
           </h2>
           <p style={{ fontSize: 15, color: '#8E8E93', lineHeight: 1.85, fontWeight: 300, marginBottom: 40 }}>
-            Наш менеджер ответит в течение часа и поможет подобрать нужные материалы по оптимальной цене.
+            Наш менеджер ответит в течение часа и поможет подобрать нужные материалы по оптимальной цене. Доставляем стройматериалы по Нукусу и всему Каракалпакстану.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {[
@@ -64,23 +64,23 @@ export default function ContactSection() {
 
           <div className="form-2col">
             <div>
-              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Имя</label>
-              <input type="text" placeholder="Ваше имя" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+              <label htmlFor="cf-name" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Имя</label>
+              <input id="cf-name" name="name" type="text" autoComplete="name" placeholder="Ваше имя" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
             <div>
-              <label style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Компания</label>
-              <input type="text" placeholder="Название" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+              <label htmlFor="cf-company" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Компания</label>
+              <input id="cf-company" name="company" type="text" autoComplete="organization" placeholder="Название" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Телефон</label>
-            <input type="tel" placeholder="+998 (__) ___-__-__" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+            <label htmlFor="cf-phone" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Телефон</label>
+            <input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="+998 (__) ___-__-__" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Интересует</label>
-            <select style={inputStyle} onFocus={handleFocus} onBlur={handleBlur}>
+            <label htmlFor="cf-category" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Интересует</label>
+            <select id="cf-category" name="category" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur}>
               <option value="">Выберите категорию</option>
               <option>Краски и покрытия</option>
               <option>Кладочные материалы</option>
@@ -91,11 +91,11 @@ export default function ContactSection() {
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <label style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Сообщение</label>
-            <textarea placeholder="Опишите ваш запрос..." style={{ ...inputStyle, resize: 'vertical', minHeight: 100 }} onFocus={handleFocus} onBlur={handleBlur}></textarea>
+            <label htmlFor="cf-message" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Сообщение</label>
+            <textarea id="cf-message" name="message" placeholder="Опишите ваш запрос..." style={{ ...inputStyle, resize: 'vertical', minHeight: 100 }} onFocus={handleFocus} onBlur={handleBlur}></textarea>
           </div>
 
-          <button onClick={handleSubmit}
+          <button type="button" onClick={handleSubmit}
             style={{
               width: '100%', background: submitted ? '#2D6A4F' : '#E8620A', color: '#fff',
               border: 'none', borderRadius: 8, padding: 15,

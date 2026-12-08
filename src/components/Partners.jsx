@@ -29,8 +29,8 @@ function PartnerCard({ partner }) {
         onMouseLeave={() => setHov(false)}
       >
         <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: '#8E8E93', marginBottom: 14 }}>{partner.type}</div>
-        <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 20, fontWeight: 700, color: '#1C1C1E', marginBottom: 12, letterSpacing: '-0.5px' }}>{partner.name}</div>
-        <div style={{ fontSize: 13, color: '#8E8E93', lineHeight: 1.75, marginBottom: 20 }}>{partner.text}</div>
+        <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 20, fontWeight: 700, color: '#1C1C1E', marginBottom: 12, letterSpacing: '-0.5px' }}>{partner.name}</h3>
+        <p style={{ fontSize: 13, color: '#8E8E93', lineHeight: 1.75, marginBottom: 20 }}>{partner.text}</p>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 16, borderTop: '1px solid #E5E2DC' }}>
           <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, color: '#E8620A' }}>{partner.years}</div>
           <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1, textTransform: 'uppercase', color: '#3A3A3C', background: '#EDE8E0', padding: '5px 12px', borderRadius: 4 }}>{partner.badge}</div>
@@ -50,14 +50,14 @@ export default function Partners() {
   }, [])
 
   return (
-    <section id="partners" className="section-padding" style={{ background: '#F7F5F2' }}>
+    <section id="partners" className="section-padding" aria-labelledby="partners-title" style={{ background: '#F7F5F2' }}>
       <div ref={headRef} className={`partners-head reveal${headVis ? ' vis' : ''}`}>
         <div>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
             Партнёры
           </div>
-          <h2 className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.05 }}>
+          <h2 id="partners-title" className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.05 }}>
             НАДЁЖНЫЕ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>ПАРТНЁРЫ</em>
           </h2>
         </div>

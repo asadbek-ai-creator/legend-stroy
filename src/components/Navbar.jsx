@@ -15,6 +15,7 @@ export default function Navbar() {
   return (
     <>
       <nav
+        aria-label="Основное меню"
         className={`nav-container ${scrolled ? 'scrolled' : ''}`}
         style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
@@ -25,19 +26,8 @@ export default function Navbar() {
           borderBottom: scrolled ? '1px solid #E5E2DC' : 'none',
         }}
       >
-        <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none' }}>
-          <div style={{
-            width: 40, height: 40, background: '#E8620A', borderRadius: 10,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            fontFamily: "'Unbounded', sans-serif", fontSize: 14, fontWeight: 900,
-            color: '#fff', letterSpacing: '-1px',
-          }}>LS</div>
-          <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 15, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.3px', lineHeight: 1.1 }}>
-            Legend Stroy
-            <span style={{ color: '#E8620A', display: 'block', fontSize: 10, fontWeight: 400, letterSpacing: '1.5px', textTransform: 'uppercase' }}>
-              Строительные материалы
-            </span>
-          </div>
+        <a href="#" aria-label="Legend Stroy — на главную" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <img src="/logo.webp" alt="Legend Stroy — строительные материалы" width={163} height={42} style={{ height: 42, width: 'auto', display: 'block' }} />
         </a>
 
         <ul className="nav-links" style={{ display: 'flex', gap: 36, listStyle: 'none' }}>
@@ -62,7 +52,7 @@ export default function Navbar() {
           >
             Написать нам
           </a>
-          <button className="hamburger" onClick={() => setMenuOpen(true)} aria-label="Меню">
+          <button className="hamburger" onClick={() => setMenuOpen(true)} aria-label="Открыть меню" aria-expanded={menuOpen}>
             <span></span>
             <span></span>
             <span></span>
@@ -72,7 +62,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-        <button className="mobile-menu-close" onClick={closeMenu}>✕</button>
+        <button className="mobile-menu-close" onClick={closeMenu} aria-label="Закрыть меню">✕</button>
         {[['#catalog','Каталог'],['#about','О нас'],['#partners','Партнёры'],['#contact','Контакты']].map(([href, label]) => (
           <a key={href} href={href} onClick={closeMenu}>{label}</a>
         ))}

@@ -1,23 +1,23 @@
 export default function Hero() {
   const images = [
-    { src: 'https://plus.unsplash.com/premium_photo-1678812165213-12dc8d1f3e19?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8cGFpbnQlMjBidWNrZXRzfGVufDB8fHx8MTc4MTM0MTUwNnww&ixlib=rb-4.1.0&q=80&w=600', label: 'Краски', badge: 'В наличии' },
-    { src: 'https://plus.unsplash.com/premium_photo-1675103339078-88b54e155e71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8YnJpY2tzfGVufDB8fHx8MTc4MTM0MTUwNnww&ixlib=rb-4.1.0&q=80&w=600', label: 'Кирпич' },
-    { src: 'https://plus.unsplash.com/premium_photo-1681989490797-dbe51c438b61?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8Y29uc3RydWN0aW9uJTIwdG9vbHN8ZW58MHx8fHwxNzgxMzQxMzc5fDA&ixlib=rb-4.1.0&q=80&w=600', label: 'Инструменты' },
-    { src: 'https://plus.unsplash.com/premium_photo-1683140589868-4f9b38110050?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8aW50ZXJpb3IlMjBmaW5pc2hpbmd8ZW58MHx8fHwxNzgxMzQxNTA2fDA&ixlib=rb-4.1.0&q=80&w=600', label: 'Отделка', badge: 'Новинки' },
+    { src: 'https://plus.unsplash.com/premium_photo-1678812165213-12dc8d1f3e19?crop=entropy&cs=tinysrgb&fit=max&auto=format&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8cGFpbnQlMjBidWNrZXRzfGVufDB8fHx8MTc4MTM0MTUwNnww&ixlib=rb-4.1.0&q=80&w=600', label: 'Краски', alt: 'Банки с краской для внутренних и наружных работ', badge: 'В наличии' },
+    { src: 'https://plus.unsplash.com/premium_photo-1675103339078-88b54e155e71?crop=entropy&cs=tinysrgb&fit=max&auto=format&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8YnJpY2tzfGVufDB8fHx8MTc4MTM0MTUwNnww&ixlib=rb-4.1.0&q=80&w=600', label: 'Кирпич', alt: 'Строительный кирпич на складе' },
+    { src: 'https://plus.unsplash.com/premium_photo-1681989490797-dbe51c438b61?crop=entropy&cs=tinysrgb&fit=max&auto=format&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8Y29uc3RydWN0aW9uJTIwdG9vbHN8ZW58MHx8fHwxNzgxMzQxMzc5fDA&ixlib=rb-4.1.0&q=80&w=600', label: 'Инструменты', alt: 'Строительные инструменты' },
+    { src: 'https://plus.unsplash.com/premium_photo-1683140589868-4f9b38110050?crop=entropy&cs=tinysrgb&fit=max&auto=format&ixid=M3wxMjA3fDB8MXxzZWFyY2h8MXx8aW50ZXJpb3IlMjBmaW5pc2hpbmd8ZW58MHx8fHwxNzgxMzQxNTA2fDA&ixlib=rb-4.1.0&q=80&w=600', label: 'Отделка', alt: 'Отделочные материалы для интерьера', badge: 'Новинки' },
   ]
 
   return (
-    <section className="grid-2-hero" style={{ paddingTop: 80, overflow: 'hidden', position: 'relative', background: '#F7F5F2' }}>
+    <section id="hero" className="grid-2-hero" style={{ paddingTop: 80, overflow: 'hidden', position: 'relative', background: '#F7F5F2' }}>
       <div className="hero-left section-padding" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', position: 'relative', zIndex: 2 }}>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', marginBottom: 28 }}>
-          <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
-          Строительные материалы
-        </div>
+        <h1 style={{ display: 'inline-flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', marginBottom: 28 }}>
+          <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }} aria-hidden="true"></span>
+          Строительные материалы в Нукусе
+        </h1>
 
-        <h1 className="text-fluid-h1" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 900, lineHeight: 1.05, letterSpacing: '-2px', color: '#1C1C1E', marginBottom: 24 }}>
+        <p className="text-fluid-h1" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 900, lineHeight: 1.05, letterSpacing: '-2px', color: '#1C1C1E', marginBottom: 24 }}>
           ВСЁ ДЛЯ
           <em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>ВАШЕЙ СТРОЙКИ</em>
-        </h1>
+        </p>
 
         <p style={{ fontSize: 16, color: '#8E8E93', lineHeight: 1.8, fontWeight: 300, maxWidth: 420, marginBottom: 48 }}>
           Мы предлагаем вам любые виды строительных материалов.
@@ -55,8 +55,8 @@ export default function Hero() {
               onMouseEnter={e => e.currentTarget.querySelector('img').style.transform='scale(1.04)'}
               onMouseLeave={e => e.currentTarget.querySelector('img').style.transform='scale(1)'}
             >
-              <img src={img.src} alt={img.label} style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform .6s ease', filter: 'saturate(.9)' }} />
-              <span style={{ position: 'absolute', bottom: 12, left: 12, background: 'rgba(28,28,30,.75)', backdropFilter: 'blur(8px)', color: '#fff', fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 20, letterSpacing: '0.5px' }}>
+              <img src={img.src} alt={img.alt} width={600} height={600} fetchPriority={i === 0 ? 'high' : undefined} decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', transition: 'transform .6s ease', filter: 'saturate(.9)' }} />
+              <span aria-hidden="true" style={{ position: 'absolute', bottom: 12, left: 12, background: 'rgba(28,28,30,.75)', backdropFilter: 'blur(8px)', color: '#fff', fontSize: 11, fontWeight: 600, padding: '5px 12px', borderRadius: 20, letterSpacing: '0.5px' }}>
                 {img.label}
               </span>
               {img.badge && (

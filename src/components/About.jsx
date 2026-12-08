@@ -20,8 +20,8 @@ function RevealDiv({ children, style, className }) {
 
 export default function About() {
   return (
-    <section id="about" className="about-section">
-      <div style={{ position: 'absolute', top: -100, right: -100, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,98,10,.12), transparent 70%)', pointerEvents: 'none' }}></div>
+    <section id="about" className="about-section" aria-labelledby="about-title">
+      <div style={{ position: 'absolute', top: -100, right: -100, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,98,10,.12), transparent 70%)', pointerEvents: 'none' }} aria-hidden="true"></div>
 
       <div className="about-grid">
         <RevealDiv>
@@ -29,11 +29,11 @@ export default function About() {
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
             О компании
           </div>
-          <h2 className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#fff', lineHeight: 1.05, marginBottom: 24 }}>
+          <h2 id="about-title" className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#fff', lineHeight: 1.05, marginBottom: 24 }}>
             МЫ СТРОИМ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>ВАШЕ ДОВЕРИЕ</em>
           </h2>
           <p style={{ fontSize: 15, color: 'rgba(255,255,255,.5)', lineHeight: 1.85, fontWeight: 300, marginBottom: 18, maxWidth: 440 }}>
-            Legend Stroy — ваш надёжный поставщик строительных материалов с 2016 года. Работаем напрямую с производителями по всему региону.
+            Legend Stroy — ваш надёжный поставщик строительных материалов в Нукусе с 2016 года. Работаем напрямую с производителями по всему Каракалпакстану.
           </p>
           <p style={{ fontSize: 15, color: 'rgba(255,255,255,.5)', lineHeight: 1.85, fontWeight: 300, maxWidth: 440 }}>
             Наш склад площадью 10 000 м² обеспечивает постоянное наличие товаров. Доставим на объект в день заказа.
@@ -43,8 +43,8 @@ export default function About() {
               <div key={item.num} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', padding: '18px 0', borderBottom: '1px solid rgba(255,255,255,.07)', borderTop: i === 0 ? '1px solid rgba(255,255,255,.07)' : 'none' }}>
                 <div style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 11, fontWeight: 700, color: '#E8620A', letterSpacing: 1, minWidth: 26, paddingTop: 2 }}>{item.num}</div>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 3 }}>{item.title}</div>
-                  <div style={{ fontSize: 12, color: 'rgba(255,255,255,.4)', lineHeight: 1.6 }}>{item.desc}</div>
+                  <h3 style={{ fontSize: 14, fontWeight: 600, color: '#fff', marginBottom: 3 }}>{item.title}</h3>
+                  <p style={{ fontSize: 12, color: 'rgba(255,255,255,.4)', lineHeight: 1.6 }}>{item.desc}</p>
                 </div>
               </div>
             ))}
