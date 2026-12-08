@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { categoryPages } from '../data/categories'
 
 function RevealDiv({ children, style }) {
   const ref = useRef(null)
@@ -20,7 +21,6 @@ const inputStyle = {
 
 export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false)
-  const [form, setForm] = useState({ name: '', company: '', phone: '', category: '', message: '' })
 
   const handleSubmit = () => {
     setSubmitted(true)
@@ -82,10 +82,7 @@ export default function ContactSection() {
             <label htmlFor="cf-category" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Интересует</label>
             <select id="cf-category" name="category" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur}>
               <option value="">Выберите категорию</option>
-              <option>Краски и покрытия</option>
-              <option>Кладочные материалы</option>
-              <option>Гидроизоляция</option>
-              <option>Крепёж и метизы</option>
+              {categoryPages.filter(c => !c.hub).map(c => <option key={c.slug}>{c.breadcrumb}</option>)}
               <option>Общий вопрос</option>
             </select>
           </div>

@@ -119,7 +119,7 @@ export function buildHead(route) {
     const url = canonicalFor(route.path)
     const ogImage = `${SITE_URL}/og-image.jpg`
     tags.push(
-      '<meta name="robots" content="index, follow" />',
+      '<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />',
       `<link rel="canonical" href="${url}" />`,
       '<meta property="og:type" content="website" />',
       '<meta property="og:locale" content="ru_RU" />',

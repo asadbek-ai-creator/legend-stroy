@@ -3,6 +3,7 @@
 // robots.txt и sitemap.xml. Домен берётся из VITE_SITE_URL (.env).
 import fs from 'node:fs'
 import path from 'node:path'
+import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadEnv } from 'vite'
 
@@ -13,7 +14,7 @@ const ssrDir = path.join(root, 'dist-ssr')
 const env = loadEnv('production', root, 'VITE_')
 const SITE_URL = (env.VITE_SITE_URL || 'https://legendstroy.uz').replace(/\/$/, '')
 
-const { render, routes, notFoundRoute } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
+const { render, routes, notFoundRoute, BUSINESS, categoryBySlug } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 const headRe = /<!--app-head-->[\s\S]*?<!--\/app-head-->/
@@ -38,18 +39,27 @@ for (const route of routes) {
 writePage(notFoundRoute, '404.html')
 console.log('  ✓ 404                        → 404.html (noindex)')
 
-const host = new URL(SITE_URL).host
+// robots.txt: поиск и AI-поиск не ограничиваем (User-agent: *). Политику для
+// обучающих краулеров (GPTBot, Google-Extended и др.) решает владелец — см. docs/seo.
 fs.writeFileSync(
   path.join(dist, 'robots.txt'),
-  `User-agent: *\nAllow: /\n\nHost: ${host}\nSitemap: ${SITE_URL}/sitemap.xml\n`,
+  `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`,
 )
 
-const today = new Date().toISOString().slice(0, 10)
+// lastmod — дата последнего коммита, менявшего контент/шаблоны; без git поле опускаем.
+function contentLastmod() {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', 'src', 'index.html'], { cwd: root, encoding: 'utf-8' }).trim()
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : null
+  } catch {
+    return null
+  }
+}
+const lastmod = contentLastmod()
 const urls = routes
   .map((r) => {
     const loc = r.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.path}`
-    const priority = r.path === '/' ? '1.0' : '0.8'
-    return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>${priority}</priority>\n  </url>`
+    return `  <url>\n    <loc>${loc}</loc>${lastmod ? `\n    <lastmod>${lastmod}</lastmod>` : ''}\n  </url>`
   })
   .join('\n')
 fs.writeFileSync(
@@ -57,5 +67,26 @@ fs.writeFileSync(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
 )
 
+// llms.txt — краткая карта сайта для AI-систем (только проверенные данные из business.js/categories.js).
+const lines = [
+  `# ${BUSINESS.name}`,
+  '',
+  `> Магазин строительных материалов в Нукусе (Республика Каракалпакстан), работает с ${BUSINESS.foundingYear} года. Бренды: ${BUSINESS.brands.join(', ')}. Склад ${BUSINESS.warehouse}, ${BUSINESS.delivery}.`,
+  '',
+  '## Страницы',
+  ...routes.map((r) => {
+    const url = r.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${r.path}`
+    return `- [${r.type === 'category' ? categoryBySlug[r.slug].h1 : 'Главная'}](${url}): ${r.meta.description}`
+  }),
+  '',
+  '## Контакты',
+  `- Адрес: ${BUSINESS.addressFull}`,
+  `- Телефон: ${BUSINESS.phoneDisplay}`,
+  `- Email: ${BUSINESS.email}`,
+  `- Режим работы: ${BUSINESS.hours}`,
+  '',
+]
+fs.writeFileSync(path.join(dist, 'llms.txt'), lines.join('\n'))
+
 fs.rmSync(ssrDir, { recursive: true, force: true })
-console.log(`✓ Пререндер: ${routes.length} страниц + 404, sitemap.xml и robots.txt для ${SITE_URL}`)
+console.log(`✓ Пререндер: ${routes.length} страниц + 404, sitemap.xml, robots.txt и llms.txt для ${SITE_URL}`)
