@@ -1,9 +1,22 @@
 import { useEffect, useState } from 'react'
+import { useSite } from '../i18n/context'
+import { alternatesFor } from '../i18n/index'
 
-// Абсолютные ссылки: работают и на главной, и на страницах категорий.
-const NAV_LINKS = [['/#catalog','Каталог'],['/stroymaterialy-nukus','Категории'],['/#about','О нас'],['/#partners','Партнёры'],['#contact','Контакты']]
+function LangLinks({ alternates, current, onClick }) {
+  return alternates.map((a) => (
+    <a key={a.locale.code} href={a.path} hrefLang={a.locale.lang} lang={a.locale.lang} aria-current={a.locale.code === current ? 'true' : undefined} onClick={onClick}>
+      {a.locale.name}
+    </a>
+  ))
+}
 
 export default function Navbar() {
+  const { ui, locale, hubPath, homeAnchor, homePath, route } = useSite()
+  const t = ui.nav
+  // Абсолютные ссылки: работают и на главной, и на страницах категорий.
+  const NAV_LINKS = [[homeAnchor('catalog'), t.catalog], [hubPath, t.categories], [homeAnchor('about'), t.about], [homeAnchor('partners'), t.partners], ['#contact', t.contact]]
+  // На 404 переключатель ведёт на главные страницы языковых версий.
+  const alternates = alternatesFor(route?.key || 'home')
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -18,7 +31,7 @@ export default function Navbar() {
   return (
     <>
       <nav
-        aria-label="Основное меню"
+        aria-label={t.mainMenu}
         className={`nav-container ${scrolled ? 'scrolled' : ''}`}
         style={{
           position: 'fixed', top: 0, left: 0, right: 0, zIndex: 200,
@@ -29,8 +42,8 @@ export default function Navbar() {
           borderBottom: scrolled ? '1px solid #E5E2DC' : 'none',
         }}
       >
-        <a href="/" aria-label="Legend Stroy — на главную" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-          <img src="/logo.webp" alt="Legend Stroy — строительные материалы" width={163} height={42} style={{ height: 42, width: 'auto', display: 'block' }} />
+        <a href={homePath} aria-label={`Legend Stroy — ${t.home}`} style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+          <img src="/logo.webp" alt={t.logoAlt} width={163} height={42} style={{ height: 42, width: 'auto', display: 'block' }} />
         </a>
 
         <ul className="nav-links" style={{ display: 'flex', gap: 36, listStyle: 'none' }}>
@@ -45,6 +58,14 @@ export default function Navbar() {
         </ul>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+          <details className="lang-switch hide-mobile">
+            <summary aria-label={t.language}>{locale.label} ▾</summary>
+            <ul>
+              {alternates.map((a) => (
+                <li key={a.locale.code}><LangLinks alternates={[a]} current={locale.code} /></li>
+              ))}
+            </ul>
+          </details>
           <a href="tel:+998913034777" className="nav-phone" style={{ fontSize: 13, fontWeight: 600, color: '#1C1C1E', textDecoration: 'none', borderBottom: '1.5px solid #E8620A', paddingBottom: 1 }}>
             +998 (91) 303-47-77
           </a>
@@ -53,9 +74,9 @@ export default function Navbar() {
             onMouseEnter={e => { e.target.style.background='#FF8040'; e.target.style.transform='translateY(-1px)' }}
             onMouseLeave={e => { e.target.style.background='#E8620A'; e.target.style.transform='translateY(0)' }}
           >
-            Написать нам
+            {t.write}
           </a>
-          <button className="hamburger" onClick={() => setMenuOpen(true)} aria-label="Открыть меню" aria-expanded={menuOpen}>
+          <button className="hamburger" onClick={() => setMenuOpen(true)} aria-label={t.openMenu} aria-expanded={menuOpen}>
             <span></span>
             <span></span>
             <span></span>
@@ -65,13 +86,16 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
-        <button className="mobile-menu-close" onClick={closeMenu} aria-label="Закрыть меню">✕</button>
+        <button className="mobile-menu-close" onClick={closeMenu} aria-label={t.closeMenu}>✕</button>
         {NAV_LINKS.map(([href, label]) => (
           <a key={href} href={href} onClick={closeMenu}>{label}</a>
         ))}
         <a href="tel:+998913034777" style={{ fontSize: 16, fontFamily: 'Geologica', letterSpacing: 0, fontWeight: 600, color: '#E8620A' }}>
           +998 (91) 303-47-77
         </a>
+        <nav className="mobile-langs" aria-label={t.language}>
+          <LangLinks alternates={alternates} current={locale.code} onClick={closeMenu} />
+        </nav>
       </div>
     </>
   )

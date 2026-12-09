@@ -24,6 +24,8 @@
 5. **Сравнения/альтернативы, районы Каракалпакстана (Беруни, Турткуль, Ходжейли…)** — только если реально доставляете/продаёте туда; иначе это doorway-страницы. **Не создавать без подтверждения.**
 
 ## Языки
+**Реализовано 2026-12-09:** версии uz, uz-Cyrl, kaa, kaa-Cyrl (см. `MULTILINGUAL.md`). Гипотезы запросов: «Nukusda qurilish materiallari», «gipsokarton Nukus», «bo'yoq Nukus», «Nókiste qurılıs materialları». Проверить по Wordstat и GSC.
+
 Рынок Нукуса двуязычный/трёхъязычный (ru/uz/qq). Не добавляем версии без владельца: нужны настоящие локализованные тексты и поиск по uz-запросам (напр. «Nukusda qurilish materiallari»). При добавлении: отдельные URL (`/uz/...`), hreflang с self-reference и x-default, переведённые title/description/H1.
 
 ## Принципы контента

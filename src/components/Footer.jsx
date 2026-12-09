@@ -1,22 +1,24 @@
-import { categoryPages } from '../data/categories'
+import { useSite } from '../i18n/context'
 
 export default function Footer() {
+  const { ui, pages, homePath, homeAnchor, business } = useSite()
+  const t = ui.footer
   return (
     <>
       <footer className="footer-grid">
         <div>
-          <a href="/" aria-label="Legend Stroy — на главную" style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
+          <a href={homePath} aria-label={`Legend Stroy — ${ui.nav.home}`} style={{ display: 'inline-flex', alignItems: 'center', textDecoration: 'none' }}>
             <img src="/logo-white.webp" alt="Legend Stroy" width={163} height={42} loading="lazy" decoding="async" style={{ height: 42, width: 'auto', display: 'block' }} />
           </a>
           <p style={{ marginTop: 14, fontSize: 13, color: 'rgba(255,255,255,.3)', lineHeight: 1.8, maxWidth: 260 }}>
-            Широкий ассортимент строительных материалов с доставкой на объект. Работаем с 2016 года.
+            {t.about}
           </p>
         </div>
 
         {[
-          { title: 'Навигация', links: [['/#catalog','Каталог'],['/#about','О компании'],['/#partners','Партнёры'],['#contact','Контакты']] },
-          { title: 'Категории', links: categoryPages.map(c => [`/${c.slug}`, c.breadcrumb]) },
-          { title: 'Контакты', links: [['tel:+998913034777','+998 (91) 303-47-77'],['mailto:linad-nukus@mail.ru','linad-nukus@mail.ru'],[null,"г. Нукус, ул. 60-летия Каракалпакстана, 17/1"],[null,'Пн–Вс: 09:00 — 18:00']] },
+          { title: t.nav, links: [[homeAnchor('catalog'), t.catalog], [homeAnchor('about'), t.aboutLink], [homeAnchor('partners'), t.partners], ['#contact', t.contacts]] },
+          { title: t.categories, links: pages.map(c => [c.path, c.breadcrumb]) },
+          { title: t.contacts, links: [[business.phoneHref, business.phoneDisplay], [`mailto:${business.email}`, business.email], [null, business.addressFull], [null, business.hours]] },
         ].map(col => (
           <div key={col.title}>
             <p style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: 'rgba(255,255,255,.25)', marginBottom: 18 }}>{col.title}</p>
@@ -38,8 +40,8 @@ export default function Footer() {
         ))}
       </footer>
       <div className="footer-bottom">
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,.2)' }}>© 2025 <em style={{ color: '#E8620A', fontStyle: 'normal' }}>Legend Stroy</em>. Все права защищены.</p>
-        <p style={{ fontSize: 12, color: 'rgba(255,255,255,.2)' }}>Строительные материалы — Нукус</p>
+        <p style={{ fontSize: 12, color: 'rgba(255,255,255,.2)' }}>© {business.foundingYear}–{__BUILD_YEAR__} <em style={{ color: '#E8620A', fontStyle: 'normal' }}>Legend Stroy</em>. {t.rights}</p>
+        <p style={{ fontSize: 12, color: 'rgba(255,255,255,.2)' }}>{t.tagline}</p>
       </div>
     </>
   )

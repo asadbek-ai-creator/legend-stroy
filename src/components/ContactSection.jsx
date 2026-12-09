@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { categoryPages } from '../data/categories'
+import { useSite } from '../i18n/context'
 
 function RevealDiv({ children, style }) {
   const ref = useRef(null)
@@ -20,6 +20,8 @@ const inputStyle = {
 }
 
 export default function ContactSection() {
+  const { ui, pages, business } = useSite()
+  const t = ui.contact
   const [submitted, setSubmitted] = useState(false)
 
   const handleSubmit = () => {
@@ -36,20 +38,20 @@ export default function ContactSection() {
         <RevealDiv>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
-            Контакты
+            {t.label}
           </div>
           <h2 id="contact-title" style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 'clamp(28px, 2.5vw, 42px)', fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.1, marginBottom: 18 }}>
-            СВЯЖИТЕСЬ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>С НАМИ</em>
+            {t.title1}<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>{t.title2}</em>
           </h2>
           <p style={{ fontSize: 15, color: '#8E8E93', lineHeight: 1.85, fontWeight: 300, marginBottom: 40 }}>
-            Наш менеджер ответит в течение часа и поможет подобрать нужные материалы по оптимальной цене. Доставляем стройматериалы по Нукусу в день заказа.
+            {t.text}
           </p>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {[
-              ['Телефон', <a href="tel:+998913034777" style={{ color: '#1C1C1E', textDecoration: 'none' }} onMouseEnter={e=>e.target.style.color='#E8620A'} onMouseLeave={e=>e.target.style.color='#1C1C1E'}>+998 (91) 303-47-77</a>],
-              ['Email', <a href="mailto:linad-nukus@mail.ru" style={{ color: '#1C1C1E', textDecoration: 'none' }} onMouseEnter={e=>e.target.style.color='#E8620A'} onMouseLeave={e=>e.target.style.color='#1C1C1E'}>linad-nukus@mail.ru</a>],
-              ['Адрес', "г. Нукус, ул. 60-летия Каракалпакстана, 17/1"],
-              ['Режим', 'Пн–Вс: 09:00 — 18:00'],
+              [t.phone, <a href={business.phoneHref} style={{ color: '#1C1C1E', textDecoration: 'none' }} onMouseEnter={e=>e.target.style.color='#E8620A'} onMouseLeave={e=>e.target.style.color='#1C1C1E'}>{business.phoneDisplay}</a>],
+              [t.email, <a href={`mailto:${business.email}`} style={{ color: '#1C1C1E', textDecoration: 'none' }} onMouseEnter={e=>e.target.style.color='#E8620A'} onMouseLeave={e=>e.target.style.color='#1C1C1E'}>{business.email}</a>],
+              [t.address, business.addressFull],
+              [t.hours, business.hours],
             ].map(([key, val], i) => (
               <div key={key} style={{ display: 'flex', gap: 16, padding: '16px 0', borderBottom: '1px solid rgba(28,28,30,.1)', borderTop: i === 0 ? '1px solid rgba(28,28,30,.1)' : 'none' }}>
                 <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 2, textTransform: 'uppercase', color: '#8E8E93', minWidth: 90, paddingTop: 1 }}>{key}</div>
@@ -60,36 +62,36 @@ export default function ContactSection() {
         </RevealDiv>
 
         <RevealDiv style={{ background: '#fff', borderRadius: 16, padding: 40, boxShadow: '0 8px 40px rgba(28,28,30,.08)' }}>
-          <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.5px', marginBottom: 28 }}>Написать нам</h3>
+          <h3 style={{ fontFamily: "'Unbounded', sans-serif", fontSize: 18, fontWeight: 700, color: '#1C1C1E', letterSpacing: '-0.5px', marginBottom: 28 }}>{t.formTitle}</h3>
 
           <div className="form-2col">
             <div>
-              <label htmlFor="cf-name" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Имя</label>
-              <input id="cf-name" name="name" type="text" autoComplete="name" placeholder="Ваше имя" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+              <label htmlFor="cf-name" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>{t.name}</label>
+              <input id="cf-name" name="name" type="text" autoComplete="name" placeholder={t.namePh} style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
             <div>
-              <label htmlFor="cf-company" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Компания</label>
-              <input id="cf-company" name="company" type="text" autoComplete="organization" placeholder="Название" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+              <label htmlFor="cf-company" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>{t.company}</label>
+              <input id="cf-company" name="company" type="text" autoComplete="organization" placeholder={t.companyPh} style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
             </div>
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <label htmlFor="cf-phone" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Телефон</label>
-            <input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder="+998 (__) ___-__-__" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
+            <label htmlFor="cf-phone" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>{t.phone}</label>
+            <input id="cf-phone" name="phone" type="tel" autoComplete="tel" placeholder={t.phonePh} style={inputStyle} onFocus={handleFocus} onBlur={handleBlur} />
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <label htmlFor="cf-category" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Интересует</label>
+            <label htmlFor="cf-category" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>{t.interest}</label>
             <select id="cf-category" name="category" style={inputStyle} onFocus={handleFocus} onBlur={handleBlur}>
-              <option value="">Выберите категорию</option>
-              {categoryPages.filter(c => !c.hub).map(c => <option key={c.slug}>{c.breadcrumb}</option>)}
-              <option>Общий вопрос</option>
+              <option value="">{t.choose}</option>
+              {pages.filter(c => !c.hub).map(c => <option key={c.id}>{c.cardTitle}</option>)}
+              <option>{t.general}</option>
             </select>
           </div>
 
           <div style={{ marginBottom: 16 }}>
-            <label htmlFor="cf-message" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>Сообщение</label>
-            <textarea id="cf-message" name="message" placeholder="Опишите ваш запрос..." style={{ ...inputStyle, resize: 'vertical', minHeight: 100 }} onFocus={handleFocus} onBlur={handleBlur}></textarea>
+            <label htmlFor="cf-message" style={{ display: 'block', fontSize: 11, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#8E8E93', marginBottom: 7 }}>{t.message}</label>
+            <textarea id="cf-message" name="message" placeholder={t.messagePh} style={{ ...inputStyle, resize: 'vertical', minHeight: 100 }} onFocus={handleFocus} onBlur={handleBlur}></textarea>
           </div>
 
           <button type="button" onClick={handleSubmit}
@@ -102,7 +104,7 @@ export default function ContactSection() {
             onMouseEnter={e => { if (!submitted) { e.target.style.background='#FF8040'; e.target.style.transform='translateY(-2px)'; e.target.style.boxShadow='0 8px 24px rgba(232,98,10,.3)' } }}
             onMouseLeave={e => { if (!submitted) { e.target.style.background='#E8620A'; e.target.style.transform='translateY(0)'; e.target.style.boxShadow='none' } }}
           >
-            {submitted ? '✓ Сообщение отправлено!' : 'Отправить сообщение →'}
+            {submitted ? t.sent : t.send}
           </button>
         </RevealDiv>
       </div>

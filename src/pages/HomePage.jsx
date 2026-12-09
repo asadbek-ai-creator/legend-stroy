@@ -5,9 +5,10 @@ import CategoryCards from '../components/CategoryCards'
 import About from '../components/About'
 import Partners from '../components/Partners'
 import ContactSection from '../components/ContactSection'
-import { categoryPages } from '../data/categories'
+import { useSite } from '../i18n/context'
 
 export default function HomePage() {
+  const { ui, pages } = useSite()
   return (
     <>
       <Hero />
@@ -15,10 +16,10 @@ export default function HomePage() {
       <Catalog />
       <CategoryCards
         id="categories"
-        slugs={categoryPages.map((c) => c.slug)}
-        label="Разделы"
-        title="Категории стройматериалов"
-        intro="Подробнее о каждой категории: ассортимент, советы по выбору и ответы на частые вопросы."
+        ids={pages.map((c) => c.id)}
+        label={ui.home.catsLabel}
+        title={ui.home.catsTitle}
+        intro={ui.home.catsIntro}
         background="#EDE8E0"
       />
       <About />

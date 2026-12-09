@@ -1,11 +1,7 @@
-const features = [
-  { num: '1000+', title: 'Позиций товаров', desc: 'Постоянно в наличии на складе' },
-  { num: '1 день', title: 'Доставка', desc: 'Быстрая доставка на объект' },
-  { num: '100%', title: 'Сертификация', desc: 'Все товары с сертификатами' },
-  { num: '10 лет', title: 'Опыт работы', desc: 'Надёжный партнёр для строителей' },
-]
+import { useSite } from '../i18n/context'
 
 export default function FeaturesStrip() {
+  const features = useSite().ui.features
   return (
     <div className="feature-strip">
       {features.map((f, i) => (

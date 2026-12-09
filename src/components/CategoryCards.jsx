@@ -1,7 +1,8 @@
-import { categoryBySlug } from '../data/categories'
+import { useSite } from '../i18n/context'
 import SectionLabel from './SectionLabel'
 
-export default function CategoryCards({ slugs, id, label, title, intro, background = '#F7F5F2' }) {
+export default function CategoryCards({ ids, id, label, title, intro, background = '#F7F5F2' }) {
+  const { pageById, ui } = useSite()
   const headingId = id ? `${id}-title` : undefined
   return (
     <section id={id} className="section-padding" style={{ background }} aria-labelledby={headingId}>
@@ -12,11 +13,11 @@ export default function CategoryCards({ slugs, id, label, title, intro, backgrou
         </h2>
         {intro && <p style={{ fontSize: 15, color: '#8E8E93', lineHeight: 1.8, fontWeight: 300, marginTop: 16 }}>{intro}</p>}
       </div>
-      <div className={slugs.length === 4 ? 'grid-4' : 'grid-3'}>
-        {slugs.map((slug) => {
-          const c = categoryBySlug[slug]
+      <div className={ids.length === 4 ? 'grid-4' : 'grid-3'}>
+        {ids.map((pid) => {
+          const c = pageById[pid]
           return (
-            <a key={slug} href={`/${slug}`} className="cat-card">
+            <a key={pid} href={c.path} className="cat-card">
               <div className="cat-card-img">
                 <img src={c.cardImg} alt={c.heroAlt} width={600} height={375} loading="lazy" decoding="async" />
               </div>
@@ -25,7 +26,7 @@ export default function CategoryCards({ slugs, id, label, title, intro, backgrou
                   {c.breadcrumb}
                 </h3>
                 <p style={{ fontSize: 13, color: '#8E8E93', lineHeight: 1.6, marginBottom: 16 }}>{c.cardText}</p>
-                <span className="cat-card-more">Подробнее <span aria-hidden="true">→</span></span>
+                <span className="cat-card-more">{ui.category.more} <span aria-hidden="true">→</span></span>
               </div>
             </a>
           )
