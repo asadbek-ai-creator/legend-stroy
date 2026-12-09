@@ -142,7 +142,7 @@ body {
 .hamburger span { width: 24px; height: 2px; background: #1C1C1E; border-radius: 2px; transition: all .3s; }
 @media (max-width: 768px) { .hamburger { display: flex !important; } }
 
-.mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(247,245,242,.97); backdrop-filter: blur(20px); z-index: 199; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
+.mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(247,245,242,.97); backdrop-filter: blur(20px); z-index: 300; flex-direction: column; align-items: center; justify-content: center; gap: 36px; }
 .mobile-menu.open { display: flex; }
 .mobile-menu a { text-decoration: none; font-size: 28px; font-weight: 700; color: #1C1C1E; font-family: 'Unbounded', sans-serif; letter-spacing: -1px; transition: color .2s; }
 .mobile-menu a:hover { color: #E8620A; }
