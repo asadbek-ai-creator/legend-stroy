@@ -1,8 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
-import { categories, products } from '../data/products'
+import { useSite } from '../i18n/context'
 
 
 export function ProductCard({ product }) {
+  const { ui } = useSite()
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
   const [hovered, setHovered] = useState(false)
@@ -46,7 +47,7 @@ export function ProductCard({ product }) {
           <h3 style={{ fontSize: 15, fontWeight: 600, color: '#1C1C1E', lineHeight: 1.3, marginBottom: 8 }}>{product.name}</h3>
           <p style={{ fontSize: 12, color: '#8E8E93', lineHeight: 1.6, fontWeight: 300, marginBottom: 14 }}>{product.desc}</p>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: 14, borderTop: '1px solid #E5E2DC' }}>
-            <span style={{ fontSize: 11, fontWeight: 600, color: '#E8620A', textTransform: 'uppercase', letterSpacing: '0.8px' }}>Узнать цену</span>
+            <span style={{ fontSize: 11, fontWeight: 600, color: '#E8620A', textTransform: 'uppercase', letterSpacing: '0.8px' }}>{ui.catalog.price}</span>
             <div style={{ width: 30, height: 30, background: hovered ? '#E8620A' : '#EDE8E0', color: hovered ? '#fff' : '#1C1C1E', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, transition: 'all .2s' }} aria-hidden="true">→</div>
           </div>
         </div>
@@ -56,6 +57,9 @@ export function ProductCard({ product }) {
 }
 
 export default function Catalog() {
+  const { ui, products } = useSite()
+  const t = ui.catalog
+  const categories = Object.entries(t.filters).map(([id, label]) => ({ id, label }))
   const [activeCat, setActiveCat] = useState('all')
   const filtered = activeCat === 'all' ? products : products.filter(p => p.cat === activeCat)
 
@@ -65,20 +69,20 @@ export default function Catalog() {
         <div>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
-            Наши товары
+            {t.label}
           </div>
           <h2 id="catalog-title" className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.05 }}>
-            КАТАЛОГ<br/>ПРОДУКЦИИ
+            {t.title1}<br/>{t.title2}
           </h2>
         </div>
         <a href="#contact"
           style={{ background: '#E8620A', color: '#fff', padding: '15px 32px', borderRadius: 10, fontSize: 14, fontWeight: 600, textDecoration: 'none', transition: 'all .25s', alignSelf: 'flex-end', display: 'inline-flex', alignItems: 'center' }}
           onMouseEnter={e => { e.currentTarget.style.background='#FF8040'; e.currentTarget.style.transform='translateY(-2px)' }}
           onMouseLeave={e => { e.currentTarget.style.background='#E8620A'; e.currentTarget.style.transform='translateY(0)' }}
-        >Запросить прайс →</a>
+        >{t.cta}</a>
       </div>
 
-      <div role="group" aria-label="Фильтр по категориям" style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 48 }}>
+      <div role="group" aria-label={t.filterAria} style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 48 }}>
         {categories.map(cat => (
           <button key={cat.id} type="button" aria-pressed={activeCat === cat.id} onClick={() => setActiveCat(cat.id)}
             style={{

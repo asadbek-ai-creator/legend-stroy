@@ -1,11 +1,5 @@
+import { useSite } from '../i18n/context'
 import { useEffect, useRef, useState } from 'react'
-
-const listItems = [
-  { num: '01', title: 'Широкий ассортимент', desc: '800+ позиций от ведущих брендов всегда в наличии' },
-  { num: '02', title: 'Гарантия качества', desc: 'Все товары сертифицированы и проходят входной контроль' },
-  { num: '03', title: 'Быстрая доставка', desc: 'Собственный автопарк — доставка по городу за 2 часа' },
-  { num: '04', title: 'Оптовые условия', desc: 'Специальные цены и отсрочка для строительных компаний' },
-]
 
 function RevealDiv({ children, style, className }) {
   const ref = useRef(null)
@@ -19,6 +13,8 @@ function RevealDiv({ children, style, className }) {
 }
 
 export default function About() {
+  const t = useSite().ui.about
+  const listItems = t.list.map((item, i) => ({ ...item, num: String(i + 1).padStart(2, '0') }))
   return (
     <section id="about" className="about-section" aria-labelledby="about-title">
       <div style={{ position: 'absolute', top: -100, right: -100, width: 500, height: 500, borderRadius: '50%', background: 'radial-gradient(circle, rgba(232,98,10,.12), transparent 70%)', pointerEvents: 'none' }} aria-hidden="true"></div>
@@ -27,16 +23,16 @@ export default function About() {
         <RevealDiv>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 20 }}>
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
-            О компании
+            {t.label}
           </div>
           <h2 id="about-title" className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#fff', lineHeight: 1.05, marginBottom: 24 }}>
-            МЫ СТРОИМ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>ВАШЕ ДОВЕРИЕ</em>
+            {t.title1}<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>{t.title2}</em>
           </h2>
           <p style={{ fontSize: 15, color: 'rgba(255,255,255,.5)', lineHeight: 1.85, fontWeight: 300, marginBottom: 18, maxWidth: 440 }}>
-            Legend Stroy — ваш надёжный поставщик строительных материалов в Нукусе с 2016 года. Работаем напрямую с производителями по всему Каракалпакстану.
+            {t.p1}
           </p>
           <p style={{ fontSize: 15, color: 'rgba(255,255,255,.5)', lineHeight: 1.85, fontWeight: 300, maxWidth: 440 }}>
-            Наш склад площадью 10 000 м² обеспечивает постоянное наличие товаров. Доставим на объект в день заказа.
+            {t.p2}
           </p>
           <div style={{ marginTop: 36, display: 'flex', flexDirection: 'column' }}>
             {listItems.map((item, i) => (
@@ -58,27 +54,27 @@ export default function About() {
               onMouseEnter={e => e.currentTarget.style.transform='translateY(-4px)'}
               onMouseLeave={e => e.currentTarget.style.transform='translateY(0)'}
             >
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 10, color: 'rgba(255,255,255,.65)' }}>Склад</div>
-              <div className="about-stat-num" style={{ fontSize: 48, color: '#fff' }}>10 000</div>
-              <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.5, color: 'rgba(255,255,255,.6)' }}>м² — постоянное наличие всех позиций</div>
+              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 10, color: 'rgba(255,255,255,.65)' }}>{t.warehouse}</div>
+              <div className="about-stat-num" style={{ fontSize: 48, color: '#fff' }}>{t.warehouseNum}</div>
+              <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.5, color: 'rgba(255,255,255,.6)' }}>{t.warehouseText}</div>
             </div>
             {/* Товаров */}
             <div style={{ borderRadius: 14, padding: 28, background: 'rgba(255,255,255,.05)', border: '1px solid rgba(255,255,255,.08)', transition: 'transform .3s', cursor: 'default' }}
               onMouseEnter={e => e.currentTarget.style.transform='translateY(-4px)'}
               onMouseLeave={e => e.currentTarget.style.transform='translateY(0)'}
             >
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 10, color: 'rgba(255,255,255,.35)' }}>Товаров</div>
+              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 10, color: 'rgba(255,255,255,.35)' }}>{t.goods}</div>
               <div className="about-stat-num" style={{ fontSize: 48, color: '#fff' }}>1000+</div>
-              <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.5, color: 'rgba(255,255,255,.4)' }}>позиций в наличии</div>
+              <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.5, color: 'rgba(255,255,255,.4)' }}>{t.goodsText}</div>
             </div>
             {/* Доставка */}
             <div style={{ borderRadius: 14, padding: 28, background: 'transparent', border: '1px solid rgba(255,255,255,.1)', transition: 'transform .3s', cursor: 'default' }}
               onMouseEnter={e => e.currentTarget.style.transform='translateY(-4px)'}
               onMouseLeave={e => e.currentTarget.style.transform='translateY(0)'}
             >
-              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 10, color: 'rgba(255,255,255,.35)' }}>Доставка</div>
-              <div className="about-stat-num" style={{ fontSize: 48, color: '#E8620A' }}>1 день</div>
-              <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.5, color: 'rgba(255,255,255,.4)' }}>минимальный срок по городу</div>
+              <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 10, color: 'rgba(255,255,255,.35)' }}>{t.delivery}</div>
+              <div className="about-stat-num" style={{ fontSize: 48, color: '#E8620A' }}>{t.deliveryNum}</div>
+              <div style={{ fontSize: 13, marginTop: 6, lineHeight: 1.5, color: 'rgba(255,255,255,.4)' }}>{t.deliveryText}</div>
             </div>
           </div>
         </RevealDiv>

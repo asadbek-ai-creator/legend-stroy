@@ -1,26 +1,23 @@
-import { categoryPages } from './data/categories'
+import { LOCALES, getSite, PAGE_IDS } from './i18n/index'
 
-export const HOME_META = {
-  title: 'Legend Stroy — магазин стройматериалов в Нукусе | Knauf, краски',
-  description:
-    'Legend Stroy в Нукусе: Knauf, гипсокартон, краски, штукатурка, гидроизоляция. Склад 10 000 м², доставка по городу в день заказа. Звоните: +998 91 303-47-77',
-}
+// Все публичные страницы всех языковых версий (попадают в sitemap.xml и пререндер).
+// key — общий идентификатор страницы во всех языках ('home' или id категории): по нему строятся hreflang.
+export const routes = LOCALES.flatMap((l) => {
+  const site = getSite(l.code)
+  return [
+    { path: site.homePath, type: 'home', key: 'home', locale: l.code, meta: site.homeMeta },
+    ...PAGE_IDS.map((id) => {
+      const page = site.pageById[id]
+      return { path: page.path, type: 'category', key: id, id, locale: l.code, meta: page.meta }
+    }),
+  ]
+})
 
-export const NOT_FOUND_META = {
-  title: 'Страница не найдена — Legend Stroy',
-  description: 'Такой страницы нет. Перейдите на главную или в каталог строительных материалов Legend Stroy в Нукусе.',
-}
-
-// Все публичные страницы сайта (попадают в sitemap.xml и пререндер).
-export const routes = [
-  { path: '/', type: 'home', meta: HOME_META },
-  ...categoryPages.map((c) => ({ path: `/${c.slug}`, type: 'category', slug: c.slug, meta: c.meta })),
-]
-
-export const notFoundRoute = { path: '/404', type: 'notFound', meta: NOT_FOUND_META, noindex: true }
+export const notFoundRoute = { path: '/404', type: 'notFound', key: null, locale: 'ru', meta: getSite('ru').notFoundMeta, noindex: true }
 
 export function normalizePath(pathname = '/') {
   let p = pathname.split(/[?#]/)[0] || '/'
+  try { p = decodeURIComponent(p) } catch { /* оставляем как есть */ }
   p = p.replace(/\.html$/, '').replace(/\/index$/, '/')
   if (p.length > 1) p = p.replace(/\/+$/, '')
   return p || '/'

@@ -1,6 +1,9 @@
+import { useSite } from '../i18n/context'
+
 export default function Breadcrumbs({ items }) {
+  const { ui } = useSite()
   return (
-    <nav aria-label="Хлебные крошки" className="breadcrumbs">
+    <nav aria-label={ui.breadcrumbs.aria} className="breadcrumbs">
       <ol>
         {items.map((item, i) => {
           const last = i === items.length - 1

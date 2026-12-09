@@ -1,10 +1,5 @@
+import { useSite } from '../i18n/context'
 import { useEffect, useRef, useState } from 'react'
-
-const partners = [
-  { type: 'Генеральный подрядчик', name: 'СтройМастер', text: 'Legend Stroy обеспечивает все наши объекты материалами с нужными характеристиками и в нужные сроки. Надёжный партнёр на протяжении 4 лет.', years: '4 года', badge: 'Ключевой партнёр' },
-  { type: 'Жилищное строительство', name: 'НовоДом', text: 'Широкий ассортимент, быстрая доставка и лояльные условия оплаты — именно то, что нужно строительной компании. Рекомендуем.', years: '3 года', badge: 'Постоянный клиент' },
-  { type: 'Промышленное строительство', name: 'ПромБилд', text: 'Сотрудничаем по поставке промышленных покрытий и специализированного крепежа для производственных объектов. Качество на высоте.', years: '2 года', badge: 'Официальный партнёр' },
-]
 
 function PartnerCard({ partner }) {
   const ref = useRef(null)
@@ -41,6 +36,7 @@ function PartnerCard({ partner }) {
 }
 
 export default function Partners() {
+  const t = useSite().ui.partners
   const headRef = useRef(null)
   const [headVis, setHeadVis] = useState(false)
   useEffect(() => {
@@ -55,19 +51,19 @@ export default function Partners() {
         <div>
           <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: '2.5px', textTransform: 'uppercase', color: '#E8620A', display: 'flex', alignItems: 'center', gap: 10, marginBottom: 12 }}>
             <span style={{ width: 24, height: 2, background: '#E8620A', display: 'inline-block' }}></span>
-            Партнёры
+            {t.label}
           </div>
           <h2 id="partners-title" className="text-fluid-h2" style={{ fontFamily: "'Unbounded', sans-serif", fontWeight: 800, letterSpacing: '-1.5px', color: '#1C1C1E', lineHeight: 1.05 }}>
-            НАДЁЖНЫЕ<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>ПАРТНЁРЫ</em>
+            {t.title1}<em style={{ color: '#E8620A', fontStyle: 'normal', display: 'block' }}>{t.title2}</em>
           </h2>
         </div>
         <p style={{ fontSize: 15, color: '#8E8E93', lineHeight: 1.8, fontWeight: 300 }}>
-          Долгосрочные партнёрские отношения с ведущими строительными компаниями — основа нашей репутации.
+          {t.intro}
         </p>
       </div>
 
       <div className="grid-3">
-        {partners.map(p => <PartnerCard key={p.name} partner={p} />)}
+        {t.items.map(p => <PartnerCard key={p.name} partner={p} />)}
       </div>
     </section>
   )
